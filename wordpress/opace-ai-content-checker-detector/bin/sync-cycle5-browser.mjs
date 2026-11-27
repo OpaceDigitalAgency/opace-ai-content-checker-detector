@@ -108,6 +108,6 @@ Shared source inputs:
 ${sourceHashes.join('\n')}
 
 Upstream ORT source: https://github.com/microsoft/onnxruntime/tree/v1.29.0/js/web
-Model provenance: https://opace.agency/tools/ai/content-verification-integrity/research/server-and-browser-parity/
+Model provenance: https://github.com/OpaceDigitalAgency/opace-ai-content-checker-detector/blob/main/docs/measurements/ROUTE-PARITY.md
 `);
 console.log(`Synced Cycle-5 browser runtime with ORT ${expected.ortVersion} (${wasm.byteLength} WASM bytes).`);

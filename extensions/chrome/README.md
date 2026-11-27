@@ -167,7 +167,7 @@ The separate topic-matched held-out slice is reported alongside it. Where it is 
 
 Every measured rate, by document length, by the model that wrote the text and by content type,
 each with its denominator and a 95% confidence interval:
-<https://opace.agency/tools/ai/content-verification-integrity/research/detection-rates/>
+<https://github.com/OpaceDigitalAgency/opace-ai-content-checker-detector/blob/main/docs/measurements/DETECTION-BY-LENGTH-AND-MODEL.md>
 
 A fiction writer faces a higher false-positive risk than the overall human set. Treat any flag as
 review evidence beside the exact passage, never a decision. The model was deliberately never trained on human fiction, because no matched

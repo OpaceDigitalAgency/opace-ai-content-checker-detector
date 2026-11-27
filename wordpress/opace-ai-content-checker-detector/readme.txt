@@ -25,7 +25,7 @@ Features:
 * Separate AI-pattern, text-integrity and editorial readings.
 * Named checks, statuses, limitations, route and model records.
 
-Scores are not authorship percentages. False positives and misses occur, especially with fiction, short or heavily edited text. No result proves authorship. [Detection measurements](https://opace.agency/tools/ai/content-verification-integrity/research/detection-rates/) disclose corpus, runtime, operating point, overlap and uncertainty.
+Scores are not authorship percentages. False positives and misses occur, especially with fiction, short or heavily edited text. No result proves authorship. [Detection measurements](https://github.com/OpaceDigitalAgency/opace-ai-content-checker-detector/blob/main/docs/measurements/DETECTION-BY-LENGTH-AND-MODEL.md) disclose corpus, runtime, operating point, overlap and uncertainty.
 
 = AI checker for WordPress editors and agencies =
 

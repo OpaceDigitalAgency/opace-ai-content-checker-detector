@@ -94,7 +94,7 @@ without its weakest case is a marketing number and is not permitted anywhere .
 >
 > Every measured rate, by document length, by the model that wrote the text and by content type,
 > each with its denominator and a 95% confidence interval:
-> https://opace.agency/tools/ai/content-verification-integrity/research/detection-rates/
+> https://github.com/OpaceDigitalAgency/opace-ai-content-checker-detector/blob/main/docs/measurements/DETECTION-BY-LENGTH-AND-MODEL.md
 
 **Where a surface is too small for both halves, it gets the weakest case and the link, never the
 headline alone.** Do not present a pooled result as an untouched independent test.

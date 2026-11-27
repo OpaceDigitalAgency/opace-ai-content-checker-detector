@@ -56,7 +56,7 @@ Full PDF reports contain scored passages. Content-free JSON, receipts and shared
 
 **Can it detect AI images or extract PDF text?** Its JPEG/PNG/WebP/PDF path inspects C2PA provenance locally. It is not visual AI-image classification or a PDF text detector. A missing credential is inconclusive.
 
-**Can a human-written article be flagged?** Yes. Review the [measured limitations](https://opace.agency/tools/ai/content-verification-integrity/research/detection-rates/), especially fiction, short writing and mixed-origin text. A flag is not an authorship decision.
+**Can a human-written article be flagged?** Yes. Review the [measured limitations](https://github.com/OpaceDigitalAgency/opace-ai-content-checker-detector/blob/main/docs/measurements/DETECTION-BY-LENGTH-AND-MODEL.md), especially fiction, short writing and mixed-origin text. A flag is not an authorship decision.
 
 ## Related content, SEO and developer tools
 

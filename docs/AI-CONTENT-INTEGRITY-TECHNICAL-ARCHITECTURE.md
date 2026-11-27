@@ -5,7 +5,6 @@
 **Document status:** primary technical and human-readable programme reference  
 **Evidence cut-off:** 31 August 2026  
 **Repository:** [Opace AI Content Checker & Detector](https://github.com/OpaceDigitalAgency/opace-ai-content-checker-detector)  
-**Public research library:** [Opace AI Content Checker & Detector research](https://opace.agency/tools/ai/content-verification-integrity/research/)  
 **GitHub research navigation:** [Complete first-party research index](RESEARCH-INDEX.md)
 **Live checker:** [Opace AI Content Checker & Detector](https://opace.agency/tools/ai/content-verification-integrity/checker/)
 
@@ -596,7 +595,7 @@ Primary references:
 - [Google DeepMind SynthID](https://deepmind.google/models/synthid/)
 - [Google DeepMind on watermarking text and video](https://deepmind.google/blog/watermarking-ai-generated-text-and-video-with-synthid/)
 - [Anthropic: Claude text watermark](https://www.anthropic.com/news/claude-text-watermark)
-- [Opace watermark study](https://opace.agency/tools/ai/content-verification-integrity/research/claude-synthid-text-watermark/)
+- [Opace watermark lab notes](WATERMARK-LAB.md)
 
 ### 9.3 Paraphrase resilience study
 
@@ -760,7 +759,7 @@ On 31 August 2026, against repository `main` at `62b8e11` plus the unrelated in-
 - Python passed 13 schemas, all fixtures and RFC 8785 vectors;
 - PHP passed 22 contract fixtures, 3 hash vectors and 45 assertions;
 - the repository battery passed **129/129** tests in about 1.65 seconds on the final documentation pass.
-- all 20 research-paper routes present at the 31 August evidence cut-off returned HTTP 200; the twenty-first paper, [The 27% problem](https://opace.agency/tools/ai/content-verification-integrity/research/the-27-percent-problem/), was added and separately verified on 1 September 2026;
+- all 20 research-paper routes present at the 31 August evidence cut-off returned HTTP 200; the twenty-first paper, The 27% problem, was added and separately verified on 1 September 2026;
 - the architecture document, follow-up register, README and evidence index had zero missing relative links.
 
 The battery covers carrier enumeration, context exemptions, all evidence tiers, axis independence, homoglyphs, a 40-text human integrity control, cross-surface parity, all 12 protected-span kinds, byte-identical protected spans after safe fixes, rhythm controls, rule liveness, banned-claim scanning, artefact rules and structural negative controls.
@@ -771,7 +770,7 @@ This does not replace the separate browser, package, store and live deployment g
 
 ### 12.0 The matched-pairs finding that motivated cycle 5
 
-Before the ordinary-rewrite and humaniser-challenge findings below (both cycle-2-era studies, retained as historical), the single strongest weakness finding against the shipped cycle-2 model — and the reason cycle 5 was built — was the matched-pairs held-out slice reported in `CYCLE5-REPORT.md` §4 and the ["27% problem" research paper](https://opace.agency/tools/ai/content-verification-integrity/research/the-27-percent-problem/): on 418 held-out, fully independent, structured modern human documents (GOV.UK-class business and technical writing with headings and lists intact — exactly the register the product's own users paste), **the shipped cycle-2 model false-positived 27.3% (114/418)**. That number was not measurable before this corpus existed, and it is the strongest evidence in the programme's own record for replacing cycle-2.
+Before the ordinary-rewrite and humaniser-challenge findings below (both cycle-2-era studies, retained as historical), the single strongest weakness finding against the shipped cycle-2 model — and the reason cycle 5 was built — was the matched-pairs held-out slice reported in `CYCLE5-REPORT.md` §4 and the "27% problem" research paper: on 418 held-out, fully independent, structured modern human documents (GOV.UK-class business and technical writing with headings and lists intact — exactly the register the product's own users paste), **the shipped cycle-2 model false-positived 27.3% (114/418)**. That number was not measurable before this corpus existed, and it is the strongest evidence in the programme's own record for replacing cycle-2.
 
 **As shipped from 1 September 2026 (cycle 5), this is resolved, not merely mitigated:** the same 418-document slice false-positives at 0.2% (1/418) on the fp32 server route and 0.24% (1/418) on browser onnxruntime-web WASM. On the AI side of the same evaluation — brief-matched generations from unseen model families and topics, the first fully independent evasion measurement in the programme — cycle-5 detects the topic-bucket AI slice (176 documents) at 86.9% (153/176) on fp32, up from cycle-2's 83.5% (147/176) on the same slice; the browser WASM route, scored over the full 192-document matched slice (topic-bucket plus the thinner 16-document google-family cell), reads 83.9% (161/192). The risk that the new `has_structure` feature might have become a "Markdown present" shortcut, rather than genuine structural learning, was checked directly and did not materialise (§5.4).
 
@@ -1063,31 +1062,31 @@ Older records remain useful history. They do not override a newer measured contr
 
 ## Appendix A: the 21 public research papers
 
-All pages sit under `/tools/ai/content-verification-integrity/research/`. The list below provides the minimum coverage map required before changing the library.
+These papers were published on the Opace website until 27 November 2026, when they were removed. The list below maps each paper to its evidence in this repository.
 
 | Paper | What it establishes | Main evidence source |
 |---|---|---|
-| [Burstiness, em dashes and folk signals](https://opace.agency/tools/ai/content-verification-integrity/research/ai-writing-myths-measured/) | Measures 19 popular heuristics; burstiness AUROC 0.521 on the matched study | `signal-science` and `burstiness-does-not-work.md` |
-| [Claude and SynthID text watermark](https://opace.agency/tools/ai/content-verification-integrity/research/claude-synthid-text-watermark/) | Explains public watermark maths, demo keys, nulls and paraphrase failure | watermark lab and paraphrase-resilience studies |
-| [Detection and document length](https://opace.agency/tools/ai/content-verification-integrity/research/detection-and-document-length/) | Separates length, register and model effects | `DETECTION-BY-LENGTH-AND-MODEL.md` |
-| [Detection rates in full](https://opace.agency/tools/ai/content-verification-integrity/research/detection-rates/) | Publishes denominators and intervals by length, model, provider and content type | current model measurement tables |
-| [The 27% problem](https://opace.agency/tools/ai/content-verification-integrity/research/the-27-percent-problem/) | Records 114/418 structured-human false positives on the cycle-2 model (now historical), the input-surface confound, and the 1/418 cycle-5 result. **Written when cycle-5 was still a candidate; as of 1 September 2026 cycle-5 is the shipped model, not a candidate, so this paper's own framing needs a pass to match — flagged here rather than silently assumed unchanged** | cycle-5 report, structured-human corpus and `INPUT-SURFACE-2026-08-31.md` |
-| [Eighteen phrases](https://opace.agency/tools/ai/content-verification-integrity/research/eighteen-phrases/) | Shows measured phrase ratios without making them verdict inputs | `AI-PHRASE-RATIOS.md` and shipped JSON |
-| [How the verdict is combined](https://opace.agency/tools/ai/content-verification-integrity/research/how-the-verdict-is-combined/) | Documents maximum aggregation and the two-point rule | aggregation, mixed-content and operating-point studies |
-| [How the corpus was built](https://opace.agency/tools/ai/content-verification-integrity/research/how-we-built-the-corpus/) | Gives sources, licences, splits and corrected overlap status | corpus manifests and reconciliation |
-| [Measured and declined](https://opace.agency/tools/ai/content-verification-integrity/research/measured-and-declined/) | Records rejected rules, Tier 2 and open baselines | rule validation, stripped evaluation and open-method work |
-| [Methodology](https://opace.agency/tools/ai/content-verification-integrity/research/methodology/) | Central method, limitations and terminology | manifests, measurements and claim register |
-| [Server and browser parity](https://opace.agency/tools/ai/content-verification-integrity/research/server-and-browser-parity/) | Separates fp32, WASM and WebGPU results | route parity and WebGPU measurement |
-| [The humaniser weakness](https://opace.agency/tools/ai/content-verification-integrity/research/the-humaniser-weakness/) | Publishes conditional escape results and caveats | humaniser detection study |
-| [The price of strictness](https://opace.agency/tools/ai/content-verification-integrity/research/the-price-of-strictness/) | Shows threshold sensitivity and the human-harm trade-off | `SENSITIVITY-CURVE.md` |
-| [The rhythm you can hear](https://opace.agency/tools/ai/content-verification-integrity/research/the-rhythm-you-can-hear/) | Measures cadence intuition and records refused claims | `SYNTHETIC-CADENCE.md` |
-| [The segmentation bug](https://opace.agency/tools/ai/content-verification-integrity/research/the-segmentation-bug/) | Documents silent token loss and the token-bounded fix | `SEGMENT-TOKEN-FIX.md` |
-| [The tells we tested](https://opace.agency/tools/ai/content-verification-integrity/research/the-tells-we-tested/) | Records document-level shape candidates, promotions and declines | `DOCUMENT-TELLS-2026-08-31.md` |
-| [The verdict we refuse to give](https://opace.agency/tools/ai/content-verification-integrity/research/the-verdict-we-refuse-to-give/) | Explains why four-way edited authorship is unsupported | four-way separability study |
-| [What the model keys on](https://opace.agency/tools/ai/content-verification-integrity/research/what-the-model-keys-on/) | Ablation evidence for context, repetition and vocabulary | signal-science ablations |
-| [Why no sentence gets a number](https://opace.agency/tools/ai/content-verification-integrity/research/why-no-sentence-gets-a-number/) | Explains unstable sentence attribution and the evidence floor | `PER-SENTENCE-RELIABILITY.md` |
-| [Write like a human](https://opace.agency/tools/ai/content-verification-integrity/research/write-like-a-human/) | Measures prompt-style evasion and historical detector collapse | independent prompt-style subset and retired cycle-1 comparison |
-| [Writing rules are not detection](https://opace.agency/tools/ai/content-verification-integrity/research/writing-rules-are-not-detection/) | Establishes the rule-tier demotion | fresh rule validation and false-positive measurement |
+| Burstiness, em dashes and folk signals | Measures 19 popular heuristics; burstiness AUROC 0.521 on the matched study | `signal-science` and `burstiness-does-not-work.md` |
+| Claude and SynthID text watermark | Explains public watermark maths, demo keys, nulls and paraphrase failure | watermark lab and paraphrase-resilience studies |
+| Detection and document length | Separates length, register and model effects | `DETECTION-BY-LENGTH-AND-MODEL.md` |
+| Detection rates in full | Publishes denominators and intervals by length, model, provider and content type | current model measurement tables |
+| The 27% problem | Records 114/418 structured-human false positives on the cycle-2 model (now historical), the input-surface confound, and the 1/418 cycle-5 result. **Written when cycle-5 was still a candidate; as of 1 September 2026 cycle-5 is the shipped model, not a candidate, so this paper's own framing needs a pass to match — flagged here rather than silently assumed unchanged** | cycle-5 report, structured-human corpus and `INPUT-SURFACE-2026-08-31.md` |
+| Eighteen phrases | Shows measured phrase ratios without making them verdict inputs | `AI-PHRASE-RATIOS.md` and shipped JSON |
+| How the verdict is combined | Documents maximum aggregation and the two-point rule | aggregation, mixed-content and operating-point studies |
+| How the corpus was built | Gives sources, licences, splits and corrected overlap status | corpus manifests and reconciliation |
+| Measured and declined | Records rejected rules, Tier 2 and open baselines | rule validation, stripped evaluation and open-method work |
+| Methodology | Central method, limitations and terminology | manifests, measurements and claim register |
+| Server and browser parity | Separates fp32, WASM and WebGPU results | route parity and WebGPU measurement |
+| The humaniser weakness | Publishes conditional escape results and caveats | humaniser detection study |
+| The price of strictness | Shows threshold sensitivity and the human-harm trade-off | `SENSITIVITY-CURVE.md` |
+| The rhythm you can hear | Measures cadence intuition and records refused claims | `SYNTHETIC-CADENCE.md` |
+| The segmentation bug | Documents silent token loss and the token-bounded fix | `SEGMENT-TOKEN-FIX.md` |
+| The tells we tested | Records document-level shape candidates, promotions and declines | `DOCUMENT-TELLS-2026-08-31.md` |
+| The verdict we refuse to give | Explains why four-way edited authorship is unsupported | four-way separability study |
+| What the model keys on | Ablation evidence for context, repetition and vocabulary | signal-science ablations |
+| Why no sentence gets a number | Explains unstable sentence attribution and the evidence floor | `PER-SENTENCE-RELIABILITY.md` |
+| Write like a human | Measures prompt-style evasion and historical detector collapse | independent prompt-style subset and retired cycle-1 comparison |
+| Writing rules are not detection | Establishes the rule-tier demotion | fresh rule validation and false-positive measurement |
 
 ## Appendix B: internal research and evidence map
 

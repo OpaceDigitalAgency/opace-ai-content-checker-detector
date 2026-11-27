@@ -31,4 +31,4 @@ eaffe4e7b03a47ad5ef8ab15f3f7d7ec907fab8a14df257f311adb7a274078b9  packages/cycle
 3a62f228c3a0b8e14ba67b9afbcdd874b904d93c5944c1f3817785366c835f22  packages/cycle5-browser/src/reference/tokenizer.ts
 
 Upstream ORT source: https://github.com/microsoft/onnxruntime/tree/v1.29.0/js/web
-Model provenance: https://opace.agency/tools/ai/content-verification-integrity/research/server-and-browser-parity/
+Model provenance: https://github.com/OpaceDigitalAgency/opace-ai-content-checker-detector/blob/main/docs/measurements/ROUTE-PARITY.md
